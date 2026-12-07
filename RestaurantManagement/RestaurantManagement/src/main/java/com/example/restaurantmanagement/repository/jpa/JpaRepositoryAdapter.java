@@ -1,4 +1,23 @@
 package com.example.restaurantmanagement.repository.jpa;
 
-public class JpaRepositoryAdapter {
+import com.example.restaurantmanagement.repository.IRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public class JpaRepositoryAdapter<T, ID> implements IRepository<T, ID> {
+
+    private final JpaRepository<T, ID> jpaRepository;
+
+    public JpaRepositoryAdapter(JpaRepository<T, ID> jpaRepository) {
+        this.jpaRepository = jpaRepository;
+    }
+
+    @Override public T save(T entity) { return jpaRepository.save(entity); }
+    @Override public Optional<T> findById(ID id) { return jpaRepository.findById(id); }
+    @Override public List<T> findAll() { return jpaRepository.findAll(); }
+    @Override public void deleteById(ID id) { jpaRepository.deleteById(id); }
+    @Override public boolean existsById(ID id) { return jpaRepository.existsById(id); }
+    @Override public long count() { return jpaRepository.count(); }
 }
