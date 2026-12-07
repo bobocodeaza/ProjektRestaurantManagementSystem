@@ -10,7 +10,7 @@ A full-stack web application built with **Spring Boot**, **Thymeleaf**, **Spring
 - **Relational Data Model:** Full JPA/Hibernate entity mapping supporting `@ManyToOne`, `@OneToOne`, and `@ManyToMany` relationships (`order_menu_items` join table) with automatic schema generation.
 - **Multi-Profile Persistence Architecture:** Switch seamlessly between three storage backends via Spring Profiles without changing application logic:
   - `memory`: Fast, thread-safe in-memory storage (`ConcurrentHashMap`) ideal for quick testing and demos.
-  - `file`: Local JSON file persistence (`Jackson` + `JavaTimeModule`) stored in `../src/main/resources/data`.
+  - `file`: Local JSON file persistence (`Jackson` + `JavaTimeModule`) stored in `src/main/resources/data`.
   - `mysql`: Production-ready relational persistence using **Spring Data JPA**, **Hibernate**, and **MySQL 8.0** via Docker Compose.
 - **Validation & Centralized Error Handling:**
   - Field-level constraints using Jakarta Bean Validation (`@NotBlank`, `@Email`, `@Min`, `@Positive`, `@Past`).
@@ -70,14 +70,14 @@ cd ProjektRestaurant
 
 ### 2. Choose a Persistence Profile
 
-Configure the active profile in `RestaurantManagement/src/main/resources/application.properties`:
+Configure the active profile in `RestaurantManagement/RestaurantManagement/src/main/resources/application.properties`:
 
 ```properties
 spring.profiles.active=file
 ```
 
 #### Option A: JSON File Storage (`file`)
-No external database setup required. On startup, JSON files are automatically created and populated inside `../src/main/resources/data`.
+No external database setup required. On startup, JSON files are automatically created and populated inside `src/main/resources/data`.
 
 ```bash
 mvn spring-boot:run -Dspring-boot.run.profiles=file
