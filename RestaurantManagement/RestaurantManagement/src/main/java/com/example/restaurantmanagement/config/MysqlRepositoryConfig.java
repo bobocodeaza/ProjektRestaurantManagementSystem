@@ -19,4 +19,8 @@ public class MysqlRepositoryConfig {
     @Bean public IRepository<Order, Long> orderRepository(OrderJpaRepository jpa) { return new JpaRepositoryAdapter<>(jpa); }
     @Bean public IRepository<Bill, Long> billRepository(BillJpaRepository jpa) { return new JpaRepositoryAdapter<>(jpa); }
     @Bean public IRepository<OrderAssignment, Long> orderAssignmentRepository(OrderAssignmentJpaRepository jpa) { return new JpaRepositoryAdapter<>(jpa); }
+    @Bean
+    public IRepository<OrderLine, Long> orderLineRepository(OrderLineJpaRepository jpa) {
+        return new JpaRepositoryAdapter<>(jpa);
+    }
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Assignments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+<div class="d-flex justify-content-between mb-3">
+    <h2>Order Assignments</h2>
+    <a th:href="@{/}" class="btn btn-secondary">Home</a>
+</div>
+
+<form th:action="@{/order-assignments/save}" method="post" class="card p-3 mb-4">
+    <input type="hidden" name="id" th:value="${assignmentForm.id}"/>
+    <div class="row g-2">
+        <div class="col-md-2">
+            <select name="orderId" class="form-select" required>
+                <option th:each="o : ${orders}" th:value="${o.id}" th:text="'Comanda #' + ${o.id}"
+                        th:selected="${assignmentForm.order != null and assignmentForm.order.id == o.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="chefId" class="form-select" required>
+                <option th:each="c : ${chefs}" th:value="${c.id}" th:text="${c.name}"
+                        th:selected="${assignmentForm.chef != null and assignmentForm.chef.id == c.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="serverId" class="form-select" required>
+                <option th:each="s : ${servers}" th:value="${s.id}" th:text="${s.name}"
+                        th:selected="${assignmentForm.server != null and assignmentForm.server.id == s.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="text" name="notes" th:value="${assignmentForm.notes}" class="form-control" placeholder="Observatii">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Salveaza</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead><tr><th>ID</th><th>Comanda</th><th>Bucatar</th><th>Ospatar</th><th>Observatii</th><th>Actiuni</th></tr></thead>
+    <tbody>
+    <tr th:each="a : ${assignments}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.order != null ? 'Comanda #' + a.order.id : '-'}"></td>
+        <td th:text="${a.chef != null ? a.chef.name : '-'}"></td>
+        <td th:text="${a.server != null ? a.server.name : '-'}"></td>
+        <td th:text="${a.notes}"></td>
+        <td>
+            <a th:href="@{/order-assignments/edit/{id}(id=${a.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <form th:action="@{/order-assignments/delete/{id}(id=${a.id})}" method="post" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

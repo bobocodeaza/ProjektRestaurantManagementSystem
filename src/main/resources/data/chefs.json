@@ -1,0 +1,51 @@
+[ {
+  "id" : 1,
+  "name" : "Chef Andrei 1",
+  "specialty" : "Paste & Risotto",
+  "experienceYears" : 3
+}, {
+  "id" : 2,
+  "name" : "Chef Andrei 2",
+  "specialty" : "Patiserie",
+  "experienceYears" : 4
+}, {
+  "id" : 3,
+  "name" : "Chef Andrei 3",
+  "specialty" : "Peste",
+  "experienceYears" : 5
+}, {
+  "id" : 4,
+  "name" : "Chef Andrei 4",
+  "specialty" : "Bucatarie Traditionala",
+  "experienceYears" : 6
+}, {
+  "id" : 5,
+  "name" : "Chef Andrei 5",
+  "specialty" : "Grill",
+  "experienceYears" : 7
+}, {
+  "id" : 6,
+  "name" : "Chef Andrei 6",
+  "specialty" : "Paste & Risotto",
+  "experienceYears" : 8
+}, {
+  "id" : 7,
+  "name" : "Chef Andrei 7",
+  "specialty" : "Patiserie",
+  "experienceYears" : 9
+}, {
+  "id" : 8,
+  "name" : "Chef Andrei 8",
+  "specialty" : "Peste",
+  "experienceYears" : 10
+}, {
+  "id" : 9,
+  "name" : "Chef Andrei 9",
+  "specialty" : "Bucatarie Traditionala",
+  "experienceYears" : 11
+}, {
+  "id" : 10,
+  "name" : "Chef Andrei 10",
+  "specialty" : "Grill",
+  "experienceYears" : 12
+} ]

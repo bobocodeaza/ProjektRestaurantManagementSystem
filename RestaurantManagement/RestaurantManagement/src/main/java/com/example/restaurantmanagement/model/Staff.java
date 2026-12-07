@@ -1,19 +1,39 @@
-@Entity
-@jakarta.persistence.Table(name = "staff")
-@Inheritance(strategy = InheritanceType.JOINED)
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "staffType")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = Chef.class, name = "CHEF"),
-        @JsonSubTypes.Type(value = Server.class, name = "SERVER")
-})
-public abstract class Staff {
-    @Id
-    @Column(length = 64)
-    private String id;
+package com.example.restaurantmanagement.model;
 
-    @NotBlank(message = "Name is required")
-    @Size(min = 2, max = 60, message = "Name must be between 2 and 60 characters")
-    @Column(nullable = false, length = 60)
+import jakarta.persistence.*;
+
+@MappedSuperclass
+public abstract class Staff implements Identifiable<Long> {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
     private String name;
-    // constructori, getteri, setteri
+
+    public Staff() {}
+
+    public Staff(Long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }

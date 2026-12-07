@@ -7,9 +7,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/orders")
 public class OrderWebController {
+
     private final OrderService orderService;
     private final CustomerService customerService;
     private final TableService tableService;
@@ -27,77 +30,38 @@ public class OrderWebController {
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("orders", orderService.findAll());
-        return "order/index";
+        populateModel(model, new Order());
+        return "orders";
     }
 
-    @GetMapping("/new")
-    public String showCreateForm(Model model) {
-        model.addAttribute("customers", customerService.findAll());
-        model.addAttribute("tables", tableService.findAll());
-        return "order/form";
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        populateModel(model, orderService.getById(id));
+        return "orders";
     }
 
-    @PostMapping
-    public String create(@RequestParam String customerId, @RequestParam String tableId) {
-        try {
-            orderService.createNewOrder(customerId, tableId);
-        } catch (Exception ignored) {
-        }
+    @PostMapping("/save")
+    public String save(@RequestParam(required = false) Long id,
+                       @RequestParam Long customerId,
+                       @RequestParam Long tableId,
+                       @RequestParam(required = false) List<Long> itemIds,
+                       @RequestParam OrderStatus status) {
+        orderService.saveOrder(id, customerId, tableId, itemIds, status);
         return "redirect:/orders";
     }
 
-    @GetMapping("/{id}")
-    public String details(@PathVariable String id, Model model) {
-        Order order = orderService.findById(id);
-        if (order == null) return "redirect:/orders";
-        model.addAttribute("order", order);
-        model.addAttribute("customer", customerService.findById(order.getCustomerId()));
-        model.addAttribute("table", tableService.findById(order.getTableId()));
-        model.addAttribute("menuItems", menuItemService.findAll());
-        return "order/details";
-    }
-
-    @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable String id, Model model) {
-        Order order = orderService.findById(id);
-        if (order == null) return "redirect:/orders";
-        model.addAttribute("order", order);
-        model.addAttribute("customers", customerService.findAll());
-        model.addAttribute("tables", tableService.findAll());
-        model.addAttribute("statuses", OrderStatus.values());
-        return "order/edit";
-    }
-
-    @PostMapping("/{id}")
-    public String update(@PathVariable String id,
-                         @RequestParam String customerId,
-                         @RequestParam String tableId,
-                         @RequestParam OrderStatus status) {
-        try {
-            orderService.updateOrder(id, customerId, tableId, status);
-        } catch (Exception ignored) {
-        }
-        return "redirect:/orders";
-    }
-
-    @PostMapping("/{id}/add-item")
-    public String addItem(@PathVariable String id,
-                          @RequestParam String menuItemId,
-                          @RequestParam double quantity) {
-        orderService.addProductToOrder(id, menuItemId, quantity);
-        return "redirect:/orders/" + id;
-    }
-
-    @PostMapping("/{id}/generate-bill")
-    public String generateBill(@PathVariable String id) {
-        orderService.generateBill(id);
-        return "redirect:/bills";
-    }
-
-    @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
         orderService.delete(id);
         return "redirect:/orders";
+    }
+
+    private void populateModel(Model model, Order orderForm) {
+        model.addAttribute("orders", orderService.getAll());
+        model.addAttribute("orderForm", orderForm);
+        model.addAttribute("customers", customerService.getAll());
+        model.addAttribute("tables", tableService.getAll());
+        model.addAttribute("menuItems", menuItemService.getAll());
+        model.addAttribute("statuses", OrderStatus.values());
     }
 }

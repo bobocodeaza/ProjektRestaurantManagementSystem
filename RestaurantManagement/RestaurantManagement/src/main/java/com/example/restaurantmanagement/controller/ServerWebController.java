@@ -2,13 +2,16 @@ package com.example.restaurantmanagement.controller;
 
 import com.example.restaurantmanagement.model.Server;
 import com.example.restaurantmanagement.service.ServerService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/servers")
 public class ServerWebController {
+
     private final ServerService service;
 
     public ServerWebController(ServerService service) {
@@ -17,47 +20,32 @@ public class ServerWebController {
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("servers", service.findAll());
-        return "server/index";
+        model.addAttribute("servers", service.getAll());
+        model.addAttribute("serverForm", new Server());
+        return "servers";
     }
 
-    @GetMapping("/new")
-    public String showCreateForm(Model model) {
-        model.addAttribute("server", new Server());
-        return "server/form";
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        model.addAttribute("servers", service.getAll());
+        model.addAttribute("serverForm", service.getById(id));
+        return "servers";
     }
 
-    @PostMapping
-    public String create(@ModelAttribute Server server) {
+    @PostMapping("/save")
+    public String save(@Valid @ModelAttribute("serverForm") Server server,
+                       BindingResult bindingResult,
+                       Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("servers", service.getAll());
+            return "servers";
+        }
         service.save(server);
         return "redirect:/servers";
     }
 
-    @GetMapping("/{id}")
-    public String details(@PathVariable String id, Model model) {
-        Server server = service.findById(id);
-        if (server == null) return "redirect:/servers";
-        model.addAttribute("server", server);
-        return "server/details";
-    }
-
-    @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable String id, Model model) {
-        Server server = service.findById(id);
-        if (server == null) return "redirect:/servers";
-        model.addAttribute("server", server);
-        return "server/edit";
-    }
-
-    @PostMapping("/{id}")
-    public String update(@PathVariable String id, @ModelAttribute Server server) {
-        server.setId(id);
-        service.save(server);
-        return "redirect:/servers";
-    }
-
-    @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
         service.delete(id);
         return "redirect:/servers";
     }

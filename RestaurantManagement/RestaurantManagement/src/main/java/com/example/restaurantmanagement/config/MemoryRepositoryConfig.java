@@ -19,4 +19,8 @@ public class MemoryRepositoryConfig {
     @Bean public IRepository<Order, Long> orderRepository() { return new InMemoryRepository<>(); }
     @Bean public IRepository<Bill, Long> billRepository() { return new InMemoryRepository<>(); }
     @Bean public IRepository<OrderAssignment, Long> orderAssignmentRepository() { return new InMemoryRepository<>(); }
+    @Bean
+    public IRepository<OrderLine, Long> orderLineRepository() {
+        return new InMemoryRepository<>();
+    }
 }

@@ -1,7 +1,38 @@
 package com.example.restaurantmanagement.service;
-import com.example.restaurantmanagement.model.Server; import com.example.restaurantmanagement.repository.ServerRepository; import org.springframework.stereotype.Service; import java.util.List;
-@Service public class ServerService {
-    private final ServerRepository repo; public ServerService(ServerRepository repo) { this.repo = repo; }
-    public Server save(Server s) { return repo.save(s); } public Server findById(String id) { return repo.findById(id); }
-    public List<Server> findAll() { return repo.findAll(); } public void delete(String id) { repo.delete(id); }
+
+import com.example.restaurantmanagement.exception.ResourceNotFoundException;
+import com.example.restaurantmanagement.model.Server;
+import com.example.restaurantmanagement.repository.IRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ServerService {
+
+    private final IRepository<Server, Long> repository;
+
+    public ServerService(IRepository<Server, Long> repository) {
+        this.repository = repository;
+    }
+
+    public List<Server> getAll() {
+        return repository.findAll();
+    }
+
+    public Server getById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Ospatarul cu ID " + id + " nu exista."));
+    }
+
+    public Server save(Server server) {
+        return repository.save(server);
+    }
+
+    public void delete(Long id) {
+        if (!repository.existsById(id)) {
+            throw new ResourceNotFoundException("Ospatarul cu ID " + id + " nu exista.");
+        }
+        repository.deleteById(id);
+    }
 }

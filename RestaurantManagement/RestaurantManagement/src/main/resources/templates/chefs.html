@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chefs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+<div class="d-flex justify-content-between mb-3">
+    <h2>Chefs</h2>
+    <a th:href="@{/}" class="btn btn-secondary">Home</a>
+</div>
+
+<form th:action="@{/chefs/save}" th:object="${chefForm}" method="post" class="card p-3 mb-4">
+    <input type="hidden" th:field="*{id}"/>
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input type="text" th:field="*{name}" class="form-control" placeholder="Nume">
+            <small class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+        </div>
+        <div class="col-md-4">
+            <input type="text" th:field="*{specialty}" class="form-control" placeholder="Specializare">
+            <small class="text-danger" th:if="${#fields.hasErrors('specialty')}" th:errors="*{specialty}"></small>
+        </div>
+        <div class="col-md-2">
+            <input type="number" th:field="*{experienceYears}" class="form-control" placeholder="Ani experienta">
+            <small class="text-danger" th:if="${#fields.hasErrors('experienceYears')}" th:errors="*{experienceYears}"></small>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Salveaza</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead><tr><th>ID</th><th>Nume</th><th>Specializare</th><th>Experienta (ani)</th><th>Actiuni</th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${chefs}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.specialty}"></td>
+        <td th:text="${c.experienceYears}"></td>
+        <td>
+            <a th:href="@{/chefs/edit/{id}(id=${c.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <form th:action="@{/chefs/delete/{id}(id=${c.id})}" method="post" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

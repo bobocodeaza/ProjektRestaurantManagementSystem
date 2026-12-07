@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+<div class="d-flex justify-content-between mb-3">
+    <h2>Orders</h2>
+    <a th:href="@{/}" class="btn btn-secondary">Home</a>
+</div>
+
+<form th:action="@{/orders/save}" method="post" class="card p-3 mb-4">
+    <input type="hidden" name="id" th:value="${orderForm.id}"/>
+    <div class="row g-2">
+        <div class="col-md-3">
+            <label class="form-label">Client</label>
+            <select name="customerId" class="form-select" required>
+                <option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.name}"
+                        th:selected="${orderForm.customer != null and orderForm.customer.id == c.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Masa</label>
+            <select name="tableId" class="form-select" required>
+                <option th:each="t : ${tables}" th:value="${t.id}" th:text="'Masa #' + ${t.number}"
+                        th:selected="${orderForm.table != null and orderForm.table.id == t.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Preparate (Ctrl+Click)</label>
+            <select name="itemIds" class="form-select" multiple required>
+                <option th:each="m : ${menuItems}" th:value="${m.id}" th:text="${m.name + ' (' + m.price + ' RON)'}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"
+                        th:selected="${orderForm.status == st}"></option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Salveaza</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead><tr><th>ID</th><th>Client</th><th>Masa</th><th>Preparate</th><th>Total</th><th>Status</th><th>Actiuni</th></tr></thead>
+    <tbody>
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.customer != null ? o.customer.name : '-'}"></td>
+        <td th:text="${o.table != null ? 'Masa #' + o.table.number : '-'}"></td>
+        <td><span th:each="it, stat : ${o.items}" th:text="${it.name + (!stat.last ? ', ' : '')}"></span></td>
+        <td th:text="${#numbers.formatDecimal(o.totalAmount, 1, 2)}"></td>
+        <td th:text="${o.status}"></td>
+        <td>
+            <a th:href="@{/orders/edit/{id}(id=${o.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <form th:action="@{/orders/delete/{id}(id=${o.id})}" method="post" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

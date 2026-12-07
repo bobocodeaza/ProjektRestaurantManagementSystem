@@ -1,0 +1,61 @@
+[ {
+  "id" : 1,
+  "name" : "Preparat #1",
+  "description" : "Descriere detaliata pentru preparatul #1",
+  "price" : 22.5,
+  "category" : "MAIN_COURSE"
+}, {
+  "id" : 2,
+  "name" : "Preparat #2",
+  "description" : "Descriere detaliata pentru preparatul #2",
+  "price" : 27.0,
+  "category" : "DESSERT"
+}, {
+  "id" : 3,
+  "name" : "Preparat #3",
+  "description" : "Descriere detaliata pentru preparatul #3",
+  "price" : 31.5,
+  "category" : "DRINK"
+}, {
+  "id" : 4,
+  "name" : "Preparat #4",
+  "description" : "Descriere detaliata pentru preparatul #4",
+  "price" : 36.0,
+  "category" : "STARTER"
+}, {
+  "id" : 5,
+  "name" : "Preparat #5",
+  "description" : "Descriere detaliata pentru preparatul #5",
+  "price" : 40.5,
+  "category" : "MAIN_COURSE"
+}, {
+  "id" : 6,
+  "name" : "Preparat #6",
+  "description" : "Descriere detaliata pentru preparatul #6",
+  "price" : 45.0,
+  "category" : "DESSERT"
+}, {
+  "id" : 7,
+  "name" : "Preparat #7",
+  "description" : "Descriere detaliata pentru preparatul #7",
+  "price" : 49.5,
+  "category" : "DRINK"
+}, {
+  "id" : 8,
+  "name" : "Preparat #8",
+  "description" : "Descriere detaliata pentru preparatul #8",
+  "price" : 54.0,
+  "category" : "STARTER"
+}, {
+  "id" : 9,
+  "name" : "Preparat #9",
+  "description" : "Descriere detaliata pentru preparatul #9",
+  "price" : 58.5,
+  "category" : "MAIN_COURSE"
+}, {
+  "id" : 10,
+  "name" : "Preparat #10",
+  "description" : "Descriere detaliata pentru preparatul #10",
+  "price" : 63.0,
+  "category" : "DESSERT"
+} ]

@@ -2,13 +2,16 @@ package com.example.restaurantmanagement.controller;
 
 import com.example.restaurantmanagement.model.Customer;
 import com.example.restaurantmanagement.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/customers")
 public class CustomerWebController {
+
     private final CustomerService service;
 
     public CustomerWebController(CustomerService service) {
@@ -17,51 +20,32 @@ public class CustomerWebController {
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("customers", service.findAll());
-        return "customer/index";
+        model.addAttribute("customers", service.getAll());
+        model.addAttribute("customerForm", new Customer());
+        return "customers";
     }
 
-    @GetMapping("/new")
-    public String showCreateForm(Model model) {
-        model.addAttribute("customer", new Customer());
-        return "customer/form";
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        model.addAttribute("customers", service.getAll());
+        model.addAttribute("customerForm", service.getById(id));
+        return "customers";
     }
 
-    @PostMapping
-    public String create(@ModelAttribute Customer customer) {
+    @PostMapping("/save")
+    public String save(@Valid @ModelAttribute("customerForm") Customer customer,
+                       BindingResult bindingResult,
+                       Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("customers", service.getAll());
+            return "customers";
+        }
         service.save(customer);
         return "redirect:/customers";
     }
 
-    @GetMapping("/{id}")
-    public String details(@PathVariable String id, Model model) {
-        Customer customer = service.findById(id);
-        if (customer == null) return "redirect:/customers";
-        model.addAttribute("customer", customer);
-        return "customer/details";
-    }
-
-    @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable String id, Model model) {
-        Customer customer = service.findById(id);
-        if (customer == null) return "redirect:/customers";
-        model.addAttribute("customer", customer);
-        return "customer/edit";
-    }
-
-    @PostMapping("/{id}")
-    public String update(@PathVariable String id, @ModelAttribute Customer customer) {
-        Customer existing = service.findById(id);
-        if (existing != null) {
-            customer.setId(id);
-            customer.setOrders(existing.getOrders());
-            service.save(customer);
-        }
-        return "redirect:/customers";
-    }
-
-    @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
         service.delete(id);
         return "redirect:/customers";
     }

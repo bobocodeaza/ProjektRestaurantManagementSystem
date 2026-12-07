@@ -1,14 +1,18 @@
 package com.example.restaurantmanagement.controller;
 
+import com.example.restaurantmanagement.model.MenuCategory;
 import com.example.restaurantmanagement.model.MenuItem;
 import com.example.restaurantmanagement.service.MenuItemService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/menuitems")
+@RequestMapping("/menu-items")
 public class MenuItemWebController {
+
     private final MenuItemService service;
 
     public MenuItemWebController(MenuItemService service) {
@@ -17,48 +21,36 @@ public class MenuItemWebController {
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("items", service.findAll());
-        return "menuitem/index";
+        model.addAttribute("menuItems", service.getAll());
+        model.addAttribute("menuItemForm", new MenuItem());
+        model.addAttribute("categories", MenuCategory.values());
+        return "menu-items";
     }
 
-    @GetMapping("/new")
-    public String showCreateForm(Model model) {
-        model.addAttribute("item", new MenuItem());
-        return "menuitem/form";
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        model.addAttribute("menuItems", service.getAll());
+        model.addAttribute("menuItemForm", service.getById(id));
+        model.addAttribute("categories", MenuCategory.values());
+        return "menu-items";
     }
 
-    @PostMapping
-    public String create(@ModelAttribute MenuItem item) {
-        service.save(item);
-        return "redirect:/menuitems";
+    @PostMapping("/save")
+    public String save(@Valid @ModelAttribute("menuItemForm") MenuItem menuItem,
+                       BindingResult bindingResult,
+                       Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("menuItems", service.getAll());
+            model.addAttribute("categories", MenuCategory.values());
+            return "menu-items";
+        }
+        service.save(menuItem);
+        return "redirect:/menu-items";
     }
 
-    @GetMapping("/{id}")
-    public String details(@PathVariable String id, Model model) {
-        MenuItem item = service.findById(id);
-        if (item == null) return "redirect:/menuitems";
-        model.addAttribute("item", item);
-        return "menuitem/details";
-    }
-
-    @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable String id, Model model) {
-        MenuItem item = service.findById(id);
-        if (item == null) return "redirect:/menuitems";
-        model.addAttribute("item", item);
-        return "menuitem/edit";
-    }
-
-    @PostMapping("/{id}")
-    public String update(@PathVariable String id, @ModelAttribute MenuItem item) {
-        item.setId(id);
-        service.save(item);
-        return "redirect:/menuitems";
-    }
-
-    @PostMapping("/{id}/delete")
-    public String delete(@PathVariable String id) {
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
         service.delete(id);
-        return "redirect:/menuitems";
+        return "redirect:/menu-items";
     }
 }

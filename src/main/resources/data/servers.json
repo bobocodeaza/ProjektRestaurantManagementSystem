@@ -1,0 +1,51 @@
+[ {
+  "id" : 1,
+  "name" : "Ospatar Elena 1",
+  "shift" : "Dupa-amiaza",
+  "hourlyRate" : 23.0
+}, {
+  "id" : 2,
+  "name" : "Ospatar Elena 2",
+  "shift" : "Seara",
+  "hourlyRate" : 24.0
+}, {
+  "id" : 3,
+  "name" : "Ospatar Elena 3",
+  "shift" : "Dimineata",
+  "hourlyRate" : 25.0
+}, {
+  "id" : 4,
+  "name" : "Ospatar Elena 4",
+  "shift" : "Dupa-amiaza",
+  "hourlyRate" : 26.0
+}, {
+  "id" : 5,
+  "name" : "Ospatar Elena 5",
+  "shift" : "Seara",
+  "hourlyRate" : 27.0
+}, {
+  "id" : 6,
+  "name" : "Ospatar Elena 6",
+  "shift" : "Dimineata",
+  "hourlyRate" : 28.0
+}, {
+  "id" : 7,
+  "name" : "Ospatar Elena 7",
+  "shift" : "Dupa-amiaza",
+  "hourlyRate" : 29.0
+}, {
+  "id" : 8,
+  "name" : "Ospatar Elena 8",
+  "shift" : "Seara",
+  "hourlyRate" : 30.0
+}, {
+  "id" : 9,
+  "name" : "Ospatar Elena 9",
+  "shift" : "Dimineata",
+  "hourlyRate" : 31.0
+}, {
+  "id" : 10,
+  "name" : "Ospatar Elena 10",
+  "shift" : "Dupa-amiaza",
+  "hourlyRate" : 32.0
+} ]

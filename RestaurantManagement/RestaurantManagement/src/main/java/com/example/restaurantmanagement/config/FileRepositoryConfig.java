@@ -23,4 +23,8 @@ public class FileRepositoryConfig {
     @Bean public IRepository<Order, Long> orderRepository() { return new InFileRepository<>(storageDir, "orders.json", Order.class); }
     @Bean public IRepository<Bill, Long> billRepository() { return new InFileRepository<>(storageDir, "bills.json", Bill.class); }
     @Bean public IRepository<OrderAssignment, Long> orderAssignmentRepository() { return new InFileRepository<>(storageDir, "order-assignments.json", OrderAssignment.class); }
+    @Bean
+    public IRepository<OrderLine, Long> orderLineRepository() {
+        return new InFileRepository<>(storageDir, "order-lines.json", OrderLine.class);
+    }
 }

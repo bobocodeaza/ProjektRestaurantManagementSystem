@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Servers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+<div class="d-flex justify-content-between mb-3">
+    <h2>Servers</h2>
+    <a th:href="@{/}" class="btn btn-secondary">Home</a>
+</div>
+
+<form th:action="@{/servers/save}" th:object="${serverForm}" method="post" class="card p-3 mb-4">
+    <input type="hidden" th:field="*{id}"/>
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input type="text" th:field="*{name}" class="form-control" placeholder="Nume">
+            <small class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+        </div>
+        <div class="col-md-4">
+            <input type="text" th:field="*{shift}" class="form-control" placeholder="Tura (ex: Seara)">
+            <small class="text-danger" th:if="${#fields.hasErrors('shift')}" th:errors="*{shift}"></small>
+        </div>
+        <div class="col-md-2">
+            <input type="number" step="0.01" th:field="*{hourlyRate}" class="form-control" placeholder="Tarif/ora">
+            <small class="text-danger" th:if="${#fields.hasErrors('hourlyRate')}" th:errors="*{hourlyRate}"></small>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Salveaza</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead><tr><th>ID</th><th>Nume</th><th>Tura</th><th>Tarif/ora</th><th>Actiuni</th></tr></thead>
+    <tbody>
+    <tr th:each="s : ${servers}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.shift}"></td>
+        <td th:text="${s.hourlyRate}"></td>
+        <td>
+            <a th:href="@{/servers/edit/{id}(id=${s.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <form th:action="@{/servers/delete/{id}(id=${s.id})}" method="post" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

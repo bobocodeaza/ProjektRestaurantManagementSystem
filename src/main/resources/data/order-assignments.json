@@ -1,0 +1,481 @@
+[ {
+  "id" : 1,
+  "order" : {
+    "id" : 1,
+    "customer" : {
+      "id" : 1,
+      "name" : "Client 1",
+      "email" : "client1@restaurant.ro",
+      "phoneNumber" : "0740100201",
+      "birthDate" : "1991-02-02"
+    },
+    "table" : {
+      "id" : 1,
+      "number" : 1,
+      "capacity" : 4,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 1,
+      "name" : "Preparat #1",
+      "description" : "Descriere detaliata pentru preparatul #1",
+      "price" : 22.5,
+      "category" : "MAIN_COURSE"
+    }, {
+      "id" : 2,
+      "name" : "Preparat #2",
+      "description" : "Descriere detaliata pentru preparatul #2",
+      "price" : 27.0,
+      "category" : "DESSERT"
+    } ],
+    "orderTime" : "2026-12-07T14:24:42.5453036",
+    "status" : "OPEN",
+    "totalAmount" : 49.5
+  },
+  "chef" : {
+    "id" : 1,
+    "name" : "Chef Andrei 1",
+    "specialty" : "Paste & Risotto",
+    "experienceYears" : 3
+  },
+  "server" : {
+    "id" : 1,
+    "name" : "Ospatar Elena 1",
+    "shift" : "Dupa-amiaza",
+    "hourlyRate" : 23.0
+  },
+  "assignedAt" : "2026-12-07T21:04:42.5893046",
+  "notes" : "Prioritate standard - masa 1"
+}, {
+  "id" : 2,
+  "order" : {
+    "id" : 2,
+    "customer" : {
+      "id" : 2,
+      "name" : "Client 2",
+      "email" : "client2@restaurant.ro",
+      "phoneNumber" : "0740100202",
+      "birthDate" : "1992-03-03"
+    },
+    "table" : {
+      "id" : 2,
+      "number" : 2,
+      "capacity" : 6,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 2,
+      "name" : "Preparat #2",
+      "description" : "Descriere detaliata pentru preparatul #2",
+      "price" : 27.0,
+      "category" : "DESSERT"
+    }, {
+      "id" : 3,
+      "name" : "Preparat #3",
+      "description" : "Descriere detaliata pentru preparatul #3",
+      "price" : 31.5,
+      "category" : "DRINK"
+    } ],
+    "orderTime" : "2026-12-07T15:24:42.5513049",
+    "status" : "CLOSED",
+    "totalAmount" : 58.5
+  },
+  "chef" : {
+    "id" : 2,
+    "name" : "Chef Andrei 2",
+    "specialty" : "Patiserie",
+    "experienceYears" : 4
+  },
+  "server" : {
+    "id" : 2,
+    "name" : "Ospatar Elena 2",
+    "shift" : "Seara",
+    "hourlyRate" : 24.0
+  },
+  "assignedAt" : "2026-12-07T21:24:42.5923077",
+  "notes" : "Prioritate standard - masa 2"
+}, {
+  "id" : 3,
+  "order" : {
+    "id" : 3,
+    "customer" : {
+      "id" : 3,
+      "name" : "Client 3",
+      "email" : "client3@restaurant.ro",
+      "phoneNumber" : "0740100203",
+      "birthDate" : "1993-04-04"
+    },
+    "table" : {
+      "id" : 3,
+      "number" : 3,
+      "capacity" : 8,
+      "occupiedStatus" : true
+    },
+    "items" : [ {
+      "id" : 3,
+      "name" : "Preparat #3",
+      "description" : "Descriere detaliata pentru preparatul #3",
+      "price" : 31.5,
+      "category" : "DRINK"
+    }, {
+      "id" : 4,
+      "name" : "Preparat #4",
+      "description" : "Descriere detaliata pentru preparatul #4",
+      "price" : 36.0,
+      "category" : "STARTER"
+    } ],
+    "orderTime" : "2026-12-07T16:24:42.5533042",
+    "status" : "OPEN",
+    "totalAmount" : 67.5
+  },
+  "chef" : {
+    "id" : 3,
+    "name" : "Chef Andrei 3",
+    "specialty" : "Peste",
+    "experienceYears" : 5
+  },
+  "server" : {
+    "id" : 3,
+    "name" : "Ospatar Elena 3",
+    "shift" : "Dimineata",
+    "hourlyRate" : 25.0
+  },
+  "assignedAt" : "2026-12-07T21:44:42.5933037",
+  "notes" : "Prioritate standard - masa 3"
+}, {
+  "id" : 4,
+  "order" : {
+    "id" : 4,
+    "customer" : {
+      "id" : 4,
+      "name" : "Client 4",
+      "email" : "client4@restaurant.ro",
+      "phoneNumber" : "0740100204",
+      "birthDate" : "1994-05-05"
+    },
+    "table" : {
+      "id" : 4,
+      "number" : 4,
+      "capacity" : 2,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 4,
+      "name" : "Preparat #4",
+      "description" : "Descriere detaliata pentru preparatul #4",
+      "price" : 36.0,
+      "category" : "STARTER"
+    }, {
+      "id" : 5,
+      "name" : "Preparat #5",
+      "description" : "Descriere detaliata pentru preparatul #5",
+      "price" : 40.5,
+      "category" : "MAIN_COURSE"
+    } ],
+    "orderTime" : "2026-12-07T17:24:42.5543064",
+    "status" : "CLOSED",
+    "totalAmount" : 76.5
+  },
+  "chef" : {
+    "id" : 4,
+    "name" : "Chef Andrei 4",
+    "specialty" : "Bucatarie Traditionala",
+    "experienceYears" : 6
+  },
+  "server" : {
+    "id" : 4,
+    "name" : "Ospatar Elena 4",
+    "shift" : "Dupa-amiaza",
+    "hourlyRate" : 26.0
+  },
+  "assignedAt" : "2026-12-07T22:04:42.5943041",
+  "notes" : "Prioritate standard - masa 4"
+}, {
+  "id" : 5,
+  "order" : {
+    "id" : 5,
+    "customer" : {
+      "id" : 5,
+      "name" : "Client 5",
+      "email" : "client5@restaurant.ro",
+      "phoneNumber" : "0740100205",
+      "birthDate" : "1995-06-06"
+    },
+    "table" : {
+      "id" : 5,
+      "number" : 5,
+      "capacity" : 4,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 5,
+      "name" : "Preparat #5",
+      "description" : "Descriere detaliata pentru preparatul #5",
+      "price" : 40.5,
+      "category" : "MAIN_COURSE"
+    }, {
+      "id" : 6,
+      "name" : "Preparat #6",
+      "description" : "Descriere detaliata pentru preparatul #6",
+      "price" : 45.0,
+      "category" : "DESSERT"
+    } ],
+    "orderTime" : "2026-12-07T18:24:42.5563046",
+    "status" : "OPEN",
+    "totalAmount" : 85.5
+  },
+  "chef" : {
+    "id" : 5,
+    "name" : "Chef Andrei 5",
+    "specialty" : "Grill",
+    "experienceYears" : 7
+  },
+  "server" : {
+    "id" : 5,
+    "name" : "Ospatar Elena 5",
+    "shift" : "Seara",
+    "hourlyRate" : 27.0
+  },
+  "assignedAt" : "2026-12-07T22:24:42.595304",
+  "notes" : "Prioritate standard - masa 5"
+}, {
+  "id" : 6,
+  "order" : {
+    "id" : 6,
+    "customer" : {
+      "id" : 6,
+      "name" : "Client 6",
+      "email" : "client6@restaurant.ro",
+      "phoneNumber" : "0740100206",
+      "birthDate" : "1996-07-07"
+    },
+    "table" : {
+      "id" : 6,
+      "number" : 6,
+      "capacity" : 6,
+      "occupiedStatus" : true
+    },
+    "items" : [ {
+      "id" : 6,
+      "name" : "Preparat #6",
+      "description" : "Descriere detaliata pentru preparatul #6",
+      "price" : 45.0,
+      "category" : "DESSERT"
+    }, {
+      "id" : 7,
+      "name" : "Preparat #7",
+      "description" : "Descriere detaliata pentru preparatul #7",
+      "price" : 49.5,
+      "category" : "DRINK"
+    } ],
+    "orderTime" : "2026-12-07T19:24:42.5573042",
+    "status" : "CLOSED",
+    "totalAmount" : 94.5
+  },
+  "chef" : {
+    "id" : 6,
+    "name" : "Chef Andrei 6",
+    "specialty" : "Paste & Risotto",
+    "experienceYears" : 8
+  },
+  "server" : {
+    "id" : 6,
+    "name" : "Ospatar Elena 6",
+    "shift" : "Dimineata",
+    "hourlyRate" : 28.0
+  },
+  "assignedAt" : "2026-12-07T22:44:42.596303",
+  "notes" : "Prioritate standard - masa 6"
+}, {
+  "id" : 7,
+  "order" : {
+    "id" : 7,
+    "customer" : {
+      "id" : 7,
+      "name" : "Client 7",
+      "email" : "client7@restaurant.ro",
+      "phoneNumber" : "0740100207",
+      "birthDate" : "1997-08-08"
+    },
+    "table" : {
+      "id" : 7,
+      "number" : 7,
+      "capacity" : 8,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 7,
+      "name" : "Preparat #7",
+      "description" : "Descriere detaliata pentru preparatul #7",
+      "price" : 49.5,
+      "category" : "DRINK"
+    }, {
+      "id" : 8,
+      "name" : "Preparat #8",
+      "description" : "Descriere detaliata pentru preparatul #8",
+      "price" : 54.0,
+      "category" : "STARTER"
+    } ],
+    "orderTime" : "2026-12-07T20:24:42.5583061",
+    "status" : "OPEN",
+    "totalAmount" : 103.5
+  },
+  "chef" : {
+    "id" : 7,
+    "name" : "Chef Andrei 7",
+    "specialty" : "Patiserie",
+    "experienceYears" : 9
+  },
+  "server" : {
+    "id" : 7,
+    "name" : "Ospatar Elena 7",
+    "shift" : "Dupa-amiaza",
+    "hourlyRate" : 29.0
+  },
+  "assignedAt" : "2026-12-07T23:04:42.5973072",
+  "notes" : "Prioritate standard - masa 7"
+}, {
+  "id" : 8,
+  "order" : {
+    "id" : 8,
+    "customer" : {
+      "id" : 8,
+      "name" : "Client 8",
+      "email" : "client8@restaurant.ro",
+      "phoneNumber" : "0740100208",
+      "birthDate" : "1998-09-09"
+    },
+    "table" : {
+      "id" : 8,
+      "number" : 8,
+      "capacity" : 2,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 8,
+      "name" : "Preparat #8",
+      "description" : "Descriere detaliata pentru preparatul #8",
+      "price" : 54.0,
+      "category" : "STARTER"
+    }, {
+      "id" : 9,
+      "name" : "Preparat #9",
+      "description" : "Descriere detaliata pentru preparatul #9",
+      "price" : 58.5,
+      "category" : "MAIN_COURSE"
+    } ],
+    "orderTime" : "2026-12-07T21:24:42.5593041",
+    "status" : "CLOSED",
+    "totalAmount" : 112.5
+  },
+  "chef" : {
+    "id" : 8,
+    "name" : "Chef Andrei 8",
+    "specialty" : "Peste",
+    "experienceYears" : 10
+  },
+  "server" : {
+    "id" : 8,
+    "name" : "Ospatar Elena 8",
+    "shift" : "Seara",
+    "hourlyRate" : 30.0
+  },
+  "assignedAt" : "2026-12-07T23:24:42.5983055",
+  "notes" : "Prioritate standard - masa 8"
+}, {
+  "id" : 9,
+  "order" : {
+    "id" : 9,
+    "customer" : {
+      "id" : 9,
+      "name" : "Client 9",
+      "email" : "client9@restaurant.ro",
+      "phoneNumber" : "0740100209",
+      "birthDate" : "1999-10-10"
+    },
+    "table" : {
+      "id" : 9,
+      "number" : 9,
+      "capacity" : 4,
+      "occupiedStatus" : true
+    },
+    "items" : [ {
+      "id" : 9,
+      "name" : "Preparat #9",
+      "description" : "Descriere detaliata pentru preparatul #9",
+      "price" : 58.5,
+      "category" : "MAIN_COURSE"
+    }, {
+      "id" : 10,
+      "name" : "Preparat #10",
+      "description" : "Descriere detaliata pentru preparatul #10",
+      "price" : 63.0,
+      "category" : "DESSERT"
+    } ],
+    "orderTime" : "2026-12-07T22:24:42.5613044",
+    "status" : "OPEN",
+    "totalAmount" : 121.5
+  },
+  "chef" : {
+    "id" : 9,
+    "name" : "Chef Andrei 9",
+    "specialty" : "Bucatarie Traditionala",
+    "experienceYears" : 11
+  },
+  "server" : {
+    "id" : 9,
+    "name" : "Ospatar Elena 9",
+    "shift" : "Dimineata",
+    "hourlyRate" : 31.0
+  },
+  "assignedAt" : "2026-12-07T23:44:42.6003033",
+  "notes" : "Prioritate standard - masa 9"
+}, {
+  "id" : 10,
+  "order" : {
+    "id" : 10,
+    "customer" : {
+      "id" : 10,
+      "name" : "Client 10",
+      "email" : "client10@restaurant.ro",
+      "phoneNumber" : "0740100200",
+      "birthDate" : "1990-11-11"
+    },
+    "table" : {
+      "id" : 10,
+      "number" : 10,
+      "capacity" : 6,
+      "occupiedStatus" : false
+    },
+    "items" : [ {
+      "id" : 10,
+      "name" : "Preparat #10",
+      "description" : "Descriere detaliata pentru preparatul #10",
+      "price" : 63.0,
+      "category" : "DESSERT"
+    }, {
+      "id" : 1,
+      "name" : "Preparat #1",
+      "description" : "Descriere detaliata pentru preparatul #1",
+      "price" : 22.5,
+      "category" : "MAIN_COURSE"
+    } ],
+    "orderTime" : "2026-12-07T23:24:42.5633072",
+    "status" : "CLOSED",
+    "totalAmount" : 85.5
+  },
+  "chef" : {
+    "id" : 10,
+    "name" : "Chef Andrei 10",
+    "specialty" : "Grill",
+    "experienceYears" : 12
+  },
+  "server" : {
+    "id" : 10,
+    "name" : "Ospatar Elena 10",
+    "shift" : "Dupa-amiaza",
+    "hourlyRate" : 32.0
+  },
+  "assignedAt" : "2026-12-08T00:04:42.6013072",
+  "notes" : "Prioritate standard - masa 10"
+} ]
