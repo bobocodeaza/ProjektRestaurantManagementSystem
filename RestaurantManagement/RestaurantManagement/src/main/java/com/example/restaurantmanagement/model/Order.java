@@ -1,31 +1,34 @@
-package com.example.restaurantmanagement.model;
-import java.util.ArrayList;
-import java.util.List;
+@Entity
+@jakarta.persistence.Table(name = "orders")
 public class Order {
+    @Id
+    @Column(length = 64)
     private String id;
-    private String customerId;
-    private String tableId;
+
+    @NotNull(message = "Customer is required")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "customer_id", nullable = false)
+    @JsonIgnoreProperties({"orders"})
+    private Customer customer;
+
+    @NotNull(message = "Table is required")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "table_id", nullable = false)
+    @JsonIgnoreProperties({"orders"})
+    private Table table;
+
+    @NotNull(message = "Order status is required")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private OrderStatus status;
-    private List<OrderLine> orderLines;
-    private List<String> assignments;
-    public Order() {
-        this.orderLines = new ArrayList<>();
-        this.assignments = new ArrayList<>();
-    }
-    public Order(String id, String customerId, String tableId, OrderStatus status) {
-        this.id = id; this.customerId = customerId; this.tableId = tableId; this.status = status;
-        this.orderLines = new ArrayList<>(); this.assignments = new ArrayList<>();
-    }
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
-    public String getCustomerId() { return customerId; }
-    public void setCustomerId(String customerId) { this.customerId = customerId; }
-    public String getTableId() { return tableId; }
-    public void setTableId(String tableId) { this.tableId = tableId; }
-    public OrderStatus getStatus() { return status; }
-    public void setStatus(OrderStatus status) { this.status = status; }
-    public List<OrderLine> getOrderLines() { return orderLines; }
-    public void setOrderLines(List<OrderLine> orderLines) { this.orderLines = orderLines; }
-    public List<String> getAssignments() { return assignments; }
-    public void setAssignments(List<String> assignments) { this.assignments = assignments; }
+
+    @NotNull(message = "Order date is required")
+    @PastOrPresent(message = "Order date cannot be in the future")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @Column(name = "order_date", nullable = false)
+    private LocalDate orderDate;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<OrderLine> orderLines = new ArrayList<>();
+    // constructori, getteri, setteri
 }
