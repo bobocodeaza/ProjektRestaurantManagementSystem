@@ -1,25 +1,43 @@
 package com.example.restaurantmanagement.model;
-import java.util.ArrayList;
-import java.util.List;
-public class Table {
-    private String id;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
+@Entity
+@jakarta.persistence.Table(name = "restaurant_tables")
+public class Table implements Identifiable<Long> {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Min(value = 1, message = "Numarul mesei trebuie sa fie cel putin 1")
+    @Column(name = "table_number", nullable = false)
     private int number;
-    private TableStatus occupiedStatus;
+
+    @Min(value = 1, message = "Capacitatea minima este 1 loc")
+    @Max(value = 20, message = "Capacitatea maxima este 20 locuri")
+    @Column(nullable = false)
     private int capacity;
-    private List<String> orders;
-    public Table() { this.orders = new ArrayList<>(); }
-    public Table(String id, int number, TableStatus occupiedStatus, int capacity) {
-        this.id = id; this.number = number; this.occupiedStatus = occupiedStatus;
-        this.capacity = capacity; this.orders = new ArrayList<>();
+
+    @Column(name = "occupied_status", nullable = false)
+    private boolean occupiedStatus;
+
+    public Table() {}
+
+    public Table(Long id, int number, int capacity, boolean occupiedStatus) {
+        this.id = id;
+        this.number = number;
+        this.capacity = capacity;
+        this.occupiedStatus = occupiedStatus;
     }
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
+
+    @Override public Long getId() { return id; }
+    @Override public void setId(Long id) { this.id = id; }
     public int getNumber() { return number; }
     public void setNumber(int number) { this.number = number; }
-    public TableStatus getOccupiedStatus() { return occupiedStatus; }
-    public void setOccupiedStatus(TableStatus occupiedStatus) { this.occupiedStatus = occupiedStatus; }
     public int getCapacity() { return capacity; }
     public void setCapacity(int capacity) { this.capacity = capacity; }
-    public List<String> getOrders() { return orders; }
-    public void setOrders(List<String> orders) { this.orders = orders; }
+    public boolean isOccupiedStatus() { return occupiedStatus; }
+    public void setOccupiedStatus(boolean occupiedStatus) { this.occupiedStatus = occupiedStatus; }
 }
