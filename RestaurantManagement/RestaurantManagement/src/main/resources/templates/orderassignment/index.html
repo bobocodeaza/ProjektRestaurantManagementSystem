@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Order Assignment List</title></head>
+<head><meta charset="UTF-8"><title>Order Assignment List</title>    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
 <body>
+<header class="site-nav">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">✦</span><span>Atelier <span style="color:#c66b45">Restaurant</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+        <a th:href="@{/}">Overview</a><a th:href="@{/customers}">Customers</a><a th:href="@{/tables}">Tables</a><a th:href="@{/menu-items}">Menu</a><a th:href="@{/chefs}">Chefs</a><a th:href="@{/servers}">Servers</a><a th:href="@{/orders}">Orders</a><a th:href="@{/order-lines}">Order Lines</a><a th:href="@{/bills}">Bills</a><a th:href="@{/order-assignments}">Assignments</a>
+    </nav>
+</header>
+<main class="page-content">
     <h1>Order Assignment Management</h1>
     <a th:href="@{/assignments/new}">Create New Assignment</a><br/><br/>
     <table border="1" cellpadding="6">
@@ -25,5 +33,6 @@
         </tr>
     </table>
     <br/><a th:href="@{/}">Back to Home</a>
+</main>
 </body>
 </html>

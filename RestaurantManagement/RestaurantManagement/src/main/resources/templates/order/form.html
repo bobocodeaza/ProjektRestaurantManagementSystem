@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>New Order</title></head>
+<head><meta charset="UTF-8"><title>New Order</title>    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
 <body>
+<header class="site-nav">
+    <a class="brand" th:href="@{/}"> <span class="brand-mark">✦</span><span>Atelier <span style="color:#c66b45">Restaurant</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+        <a th:href="@{/}">Overview</a><a th:href="@{/customers}">Customers</a><a th:href="@{/tables}">Tables</a><a th:href="@{/menu-items}">Menu</a><a th:href="@{/chefs}">Chefs</a><a th:href="@{/servers}">Servers</a><a th:href="@{/orders}">Orders</a><a th:href="@{/order-lines}">Order Lines</a><a th:href="@{/bills}">Bills</a><a th:href="@{/order-assignments}">Assignments</a>
+    </nav>
+</header>
+<main class="page-content">
     <h1>Create New Order</h1>
     <form th:action="@{/orders}" method="post">
         <label>Customer:</label>
@@ -17,5 +25,6 @@
         <button type="submit">Create Order</button>
     </form>
     <br/><a th:href="@{/orders}">Cancel</a>
+</main>
 </body>
 </html>

@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Order Assignment Details</title></head>
+<head><meta charset="UTF-8"><title>Order Assignment Details</title>    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
 <body>
+<header class="site-nav">
+    <a class="brand" th:href="@{/}"> <span class="brand-mark">✦</span><span>Atelier <span style="color:#c66b45">Restaurant</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+        <a th:href="@{/}">Overview</a><a th:href="@{/customers}">Customers</a><a th:href="@{/tables}">Tables</a><a th:href="@{/menu-items}">Menu</a><a th:href="@{/chefs}">Chefs</a><a th:href="@{/servers}">Servers</a><a th:href="@{/orders}">Orders</a><a th:href="@{/order-lines}">Order Lines</a><a th:href="@{/bills}">Bills</a><a th:href="@{/order-assignments}">Assignments</a>
+    </nav>
+</header>
+<main class="page-content">
     <h1>Order Assignment Details</h1>
     <p><strong>ID:</strong> <span th:text="${assignment.id}"></span></p>
     <p><strong>Order ID:</strong> <span th:text="${assignment.orderId}"></span></p>
@@ -9,5 +17,6 @@
     <br/>
     <a th:href="@{/assignments/{id}/edit(id=${assignment.id})}">Edit</a> |
     <a th:href="@{/assignments}">Back to List</a>
+</main>
 </body>
 </html>
