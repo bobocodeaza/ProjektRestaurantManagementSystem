@@ -14,49 +14,87 @@
     </nav>
 </header>
 <main class="page-content">
-<div class="d-flex justify-content-between mb-3">
-    <h2>Restaurant Tables</h2>
-    <a th:href="@{/}" class="btn btn-secondary">Home</a>
-</div>
-
-<form th:action="@{/tables/save}" th:object="${tableForm}" method="post" class="card p-3 mb-4">
-    <input type="hidden" th:field="*{id}"/>
-    <div class="row g-2 align-items-center">
-        <div class="col-md-3">
-            <input type="number" th:field="*{number}" class="form-control" placeholder="Numar masa">
-            <small class="text-danger" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></small>
-        </div>
-        <div class="col-md-3">
-            <input type="number" th:field="*{capacity}" class="form-control" placeholder="Capacitate">
-            <small class="text-danger" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></small>
-        </div>
-        <div class="col-md-3 form-check ms-2">
-            <input type="checkbox" th:field="*{occupiedStatus}" class="form-check-input" id="occ">
-            <label class="form-check-label" for="occ">Ocupata</label>
-        </div>
-        <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">Salveaza</button>
-        </div>
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Restaurant Tables</h2>
+        <a th:href="@{/}" class="btn btn-secondary">Home</a>
     </div>
-</form>
 
-<table class="table table-bordered table-striped">
-    <thead><tr><th>ID</th><th>Numar</th><th>Capacitate</th><th>Status</th><th>Actiuni</th></tr></thead>
-    <tbody>
-    <tr th:each="t : ${tables}">
-        <td th:text="${t.id}"></td>
-        <td th:text="${t.number}"></td>
-        <td th:text="${t.capacity}"></td>
-        <td th:text="${t.occupiedStatus ? 'Ocupata' : 'Libera'}"></td>
-        <td>
-            <a th:href="@{/tables/edit/{id}(id=${t.id})}" class="btn btn-sm btn-warning">Edit</a>
-            <form th:action="@{/tables/delete/{id}(id=${t.id})}" method="post" class="d-inline">
-                <button class="btn btn-sm btn-danger">Delete</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <form th:action="@{/tables/save}" th:object="${tableForm}" method="post" class="card p-3 mb-3">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <input type="number" th:field="*{number}" class="form-control" placeholder="Numar masa">
+                <small class="text-danger" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></small>
+            </div>
+            <div class="col-md-3">
+                <input type="number" th:field="*{capacity}" class="form-control" placeholder="Capacitate">
+                <small class="text-danger" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></small>
+            </div>
+            <div class="col-md-3 form-check ms-2">
+                <input type="checkbox" th:field="*{occupiedStatus}" class="form-check-input" id="occ">
+                <label class="form-check-label" for="occ">Ocupata</label>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Salveaza</button>
+            </div>
+        </div>
+    </form>
+
+    <form th:action="@{/tables}" method="get" class="card p-3 mb-4 bg-light">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">Toate mesele</option>
+                    <option value="FREE" th:selected="${selectedStatus == 'FREE'}">Doar Libere</option>
+                    <option value="OCCUPIED" th:selected="${selectedStatus == 'OCCUPIED'}">Doar Ocupate</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="number" name="minCapacity" th:value="${minCapacity}" class="form-control form-control-sm" placeholder="Capacitate minima (locuri)...">
+            </div>
+            <div class="col-md-4">
+                <select name="sortBy" class="form-select form-select-sm">
+                    <option value="">Sortare implicita (ID)</option>
+                    <option value="number_asc" th:selected="${sortBy == 'number_asc'}">Numar masa (1 - 99)</option>
+                    <option value="number_desc" th:selected="${sortBy == 'number_desc'}">Numar masa (99 - 1)</option>
+                    <option value="capacity_desc" th:selected="${sortBy == 'capacity_desc'}">Capacitate (Mare - Mic)</option>
+                    <option value="capacity_asc" th:selected="${sortBy == 'capacity_asc'}">Capacitate (Mic - Mare)</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-dark btn-sm w-100">Filtru</button>
+            </div>
+            <div class="col-md-1">
+                <a th:href="@{/tables}" class="btn btn-outline-secondary btn-sm w-100">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead><tr><th>ID</th><th>Numar</th><th>Capacitate</th><th>Status</th><th>Actiuni</th></tr></thead>
+        <tbody>
+        <tr th:each="t : ${tables}">
+            <td th:text="${t.id}"></td>
+            <td th:text="${t.number}"></td>
+            <td th:text="${t.capacity}"></td>
+            <td>
+            <span th:class="${t.occupiedStatus ? 'badge bg-danger' : 'badge bg-success'}"
+                  th:text="${t.occupiedStatus ? 'Ocupata' : 'Libera'}"></span>
+            </td>
+            <td>
+                <a th:href="@{/tables/edit/{id}(id=${t.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <form th:action="@{/tables/delete/{id}(id=${t.id})}" method="post" class="d-inline"
+                      th:data-occ="${t.occupiedStatus}"
+                      onsubmit="if(this.getAttribute('data-occ') === 'true') {
+                                return confirm('ATENTIE: Aceasta masa este OCUPATA! Continui?');
+                            }
+                            return confirm('Sigur doresti sa stergi aceasta masa?');">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 </main>
 </body>
 </html>

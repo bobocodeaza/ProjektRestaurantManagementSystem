@@ -14,54 +14,99 @@
     </nav>
 </header>
 <main class="page-content">
-<div class="d-flex justify-content-between mb-3">
-    <h2>Customers</h2>
-    <a th:href="@{/}" class="btn btn-secondary">Home</a>
-</div>
-
-<form th:action="@{/customers/save}" th:object="${customerForm}" method="post" class="card p-3 mb-4">
-    <input type="hidden" th:field="*{id}"/>
-    <div class="row g-2">
-        <div class="col-md-3">
-            <input type="text" th:field="*{name}" class="form-control" placeholder="Nume">
-            <small class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
-        </div>
-        <div class="col-md-3">
-            <input type="email" th:field="*{email}" class="form-control" placeholder="Email">
-            <small class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
-        </div>
-        <div class="col-md-2">
-            <input type="text" th:field="*{phoneNumber}" class="form-control" placeholder="Telefon">
-            <small class="text-danger" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></small>
-        </div>
-        <div class="col-md-2">
-            <input type="date" th:field="*{birthDate}" class="form-control">
-            <small class="text-danger" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></small>
-        </div>
-        <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">Salveaza</button>
-        </div>
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Customers</h2>
+        <a th:href="@{/}" class="btn btn-secondary">Home</a>
     </div>
-</form>
 
-<table class="table table-bordered table-striped">
-    <thead><tr><th>ID</th><th>Nume</th><th>Email</th><th>Telefon</th><th>Data nasterii</th><th>Actiuni</th></tr></thead>
-    <tbody>
-    <tr th:each="c : ${customers}">
-        <td th:text="${c.id}"></td>
-        <td th:text="${c.name}"></td>
-        <td th:text="${c.email}"></td>
-        <td th:text="${c.phoneNumber}"></td>
-        <td th:text="${c.birthDate}"></td>
-        <td>
-            <a th:href="@{/customers/edit/{id}(id=${c.id})}" class="btn btn-sm btn-warning">Edit</a>
-            <form th:action="@{/customers/delete/{id}(id=${c.id})}" method="post" class="d-inline">
-                <button class="btn btn-sm btn-danger">Delete</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <form th:action="@{/customers/save}" th:object="${customerForm}" method="post" class="card p-3 mb-3">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input type="text" th:field="*{name}" class="form-control" placeholder="Nume">
+                <small class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+            </div>
+            <div class="col-md-3">
+                <input type="email" th:field="*{email}" class="form-control" placeholder="Email">
+                <small class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </div>
+            <div class="col-md-2">
+                <input type="text" th:field="*{phoneNumber}" class="form-control" placeholder="Telefon">
+                <small class="text-danger" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></small>
+            </div>
+            <div class="col-md-2">
+                <input type="date" th:field="*{birthDate}" class="form-control">
+                <small class="text-danger" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></small>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Salveaza</button>
+            </div>
+        </div>
+    </form>
+
+    <form th:action="@{/customers}" method="get" class="card p-3 mb-4 bg-light">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-sm" placeholder="Filtreaza dupa nume sau email...">
+            </div>
+            <div class="col-md-4">
+                <select name="sortBy" class="form-select form-select-sm">
+                    <option value="">-- Sortare implicita (ID) --</option>
+                    <option value="name_asc" th:selected="${sortBy == 'name_asc'}">Nume (A - Z)</option>
+                    <option value="name_desc" th:selected="${sortBy == 'name_desc'}">Nume (Z - A)</option>
+                    <option value="orders_desc" th:selected="${sortBy == 'orders_desc'}">Cele mai multe comenzi</option>
+                    <option value="orders_asc" th:selected="${sortBy == 'orders_asc'}">Cele mai putine comenzi</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-dark btn-sm w-100">Aplica</button>
+            </div>
+            <div class="col-md-2">
+                <a th:href="@{/customers}" class="btn btn-outline-secondary btn-sm w-100">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nume</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Data nasterii</th>
+            <th>Comenzi</th>
+            <th>Actiuni</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${customers}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.phoneNumber}"></td>
+            <td th:text="${c.birthDate}"></td>
+            <td>
+                <span class="badge bg-primary" th:text="${orderCounts[c.id]} + ' comenzi'"></span>
+                <span class="badge bg-warning text-dark"
+                      th:if="${openOrderCounts[c.id] > 0}"
+                      th:text="${openOrderCounts[c.id]} + ' OPEN'"></span>
+            </td>
+            <td>
+                <a th:href="@{/customers/{id}/details(id=${c.id})}" class="btn btn-sm btn-info text-white">Details</a>
+                <a th:href="@{/customers/edit/{id}(id=${c.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <form th:action="@{/customers/delete/{id}(id=${c.id})}" method="post" class="d-inline"
+                      th:data-open="${openOrderCounts[c.id]}"
+                      onsubmit="if(parseInt(this.getAttribute('data-open')) > 0) {
+                                return confirm('ATENTIE: Acest client are comenzi DESCHISE (OPEN)! Esti sigur ca vrei sa continui?');
+                            }
+                            return confirm('Sigur doresti sa stergi acest client?');">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 </main>
 </body>
 </html>

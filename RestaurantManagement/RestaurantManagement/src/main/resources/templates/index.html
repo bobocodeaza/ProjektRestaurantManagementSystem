@@ -15,8 +15,37 @@
             <h1 class="dashboard-title">Good service starts<br>behind the scenes.</h1>
             <p class="dashboard-subtitle">Manage your restaurant, team and daily operations in one place.</p>
         </div>
-        <div class="profile-pill">Active data profile <strong th:text="${activeProfile}">file</strong></div>
+
+        <div class="d-flex flex-column align-items-end gap-2">
+            <div class="profile-pill">Active data profile <strong th:text="${activeProfile}">file</strong></div>
+
+            <form th:action="@{/switch-profile}" method="post" class="d-flex flex-wrap gap-2 justify-content-end mt-1">
+                <button type="submit" name="profile" value="memory"
+                        class="btn btn-sm"
+                        th:style="${#strings.equalsIgnoreCase(activeProfile, 'memory') ? 'background-color:#c66b45; color:#fff; border-color:#c66b45;' : 'background-color:transparent; color:#333; border:1px solid #ccc;'}">
+                    Memory (RAM)
+                </button>
+                <button type="submit" name="profile" value="file"
+                        class="btn btn-sm"
+                        th:style="${#strings.equalsIgnoreCase(activeProfile, 'file') ? 'background-color:#c66b45; color:#fff; border-color:#c66b45;' : 'background-color:transparent; color:#333; border:1px solid #ccc;'}">
+                    File (JSON)
+                </button>
+                <button type="submit" name="profile" value="mysql"
+                        class="btn btn-sm"
+                        th:style="${#strings.equalsIgnoreCase(activeProfile, 'mysql') ? 'background-color:#c66b45; color:#fff; border-color:#c66b45;' : 'background-color:transparent; color:#333; border:1px solid #ccc;'}">
+                    MySQL (Docker)
+                </button>
+            </form>
+
+            <a th:if="${#strings.equalsIgnoreCase(activeProfile, 'mysql')}"
+               href="http://localhost:8081"
+               target="_blank"
+               class="btn btn-dark btn-sm mt-1">
+                Open Database UI (Adminer) ↗
+            </a>
+        </div>
     </header>
+
     <div class="section-heading"><h2>Management workspace</h2><span>Choose a workspace to get started</span></div>
     <section class="dashboard-grid" aria-label="Management sections">
         <a class="module-card" th:href="@{/customers}"><div class="module-top"><span class="module-icon">♙</span><span class="module-arrow">↗</span></div><div><strong>Customers</strong><small>Guest profiles and contact details</small></div></a>
